@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Creative Registration</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 15px;
+    background: linear-gradient(135deg,
+    #1d2671, #c33764);
+    overflow-x: hidden;
+}
+
+/* Background Circles */
+
+.circle {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(2px);
+    z-index: -1;
+}
+
+.circle.one {
+    width: 220px;
+    height: 220px;
+    background: #ff8a9e;
+    top: 5%;
+    left: 5%;
+}
+
+.circle.two {
+    width: 280px;
+    height: 280px;
+    background: #6c63ff;
+    bottom: 3%;
+    right: 5%;
+}
+
+/* Main Card */
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+/* Left Section */
+
+.left {
+    background: linear-gradient(145deg,
+    #6254e7, #b54caa);
+    padding: 50px 30px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.left h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.left p {
+    line-height: 1.8;
+    color: #f3eaff;
+    font-size: 15px;
+}
+
+.emoji {
+    font-size: 65px;
+    margin-bottom: 25px;
+}
+
+.left h3 {
+    margin-top: 30px;
+    font-size: 18px;
+}
+
+/* Right Section */
+
+.right {
+    padding: 40px;
+    background: rgba(255,255,255,0.95);
+}
+
+.right h2 {
+    color: #30245c;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #888;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+/* Form Fields */
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.input-group {
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #39304d;
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #e0dbea;
+    border-radius: 10px;
+    background: #f8f7fc;
+    outline: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #8b5cf6;
+    background: white;
+    box-shadow: 0 0 10px #8b5cf633;
+}
+
+/* Gender */
+
+.gender-options {
+    display: flex;
+    gap: 10px;
+}
+
+.gender-options label {
+    flex: 1;
+    padding: 12px 8px;
+    border: 1px solid #e0dbea;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    background: #f8f7fc;
+    transition: 0.3s;
+}
+
+.gender-options label:hover {
+    background: #eee7ff;
+    border-color: #8b5cf6;
+}
+
+.gender-options input {
+    width: auto;
+    margin-right: 5px;
+}
+
+/* Checkbox */
+
+.terms {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 15px 0 22px;
+    font-size: 12px;
+    color: #777;
+}
+
+.terms input {
+    width: auto;
+}
+
+/* Button */
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg,
+    #6254e7, #c337a4);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #8b5cf655;
+}
+
+.login {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 20px;
+    color: #777;
+}
+
+.login a {
+    color: #7545cf;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Responsive */
+
+@media(max-width: 700px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .left {
+        padding: 30px;
+        text-align: center;
+    }
+
+    .left h1 {
+        font-size: 28px;
+    }
+
+    .right {
+        padding: 30px 20px;
+    }
+}
+
+@media(max-width: 400px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="circle one"></div>
+<div class="circle two"></div>
+
+<div class="container">
+
+    <!-- Left Design Section -->
+
+    <div class="left">
+
+        <div class="emoji">🚀</div>
+
+        <h1>Welcome<br>To Our World!</h1>
+
+        <p>
+            Be a part of something amazing.
+            Create your account and start
+            your journey with us today.
+        </p>
+
+        <h3>✨ Create. Connect. Explore.</h3>
+
+    </div>
+
+    <!-- Registration Form -->
+
+    <div class="right">
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Fill in your details to get started.
+        </p>
+
+        <form action="#" method="post">
+
+            <div class="form-row">
+
+                <div class="input-group">
+                    <label>First Name</label>
+                    <input type="text"
+                    placeholder="First name" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Last Name</label>
+                    <input type="text"
+                    placeholder="Last name" required>
+                </div>
+
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email"
+                placeholder="example@gmail.com" required>
+            </div>
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel"
+                placeholder="Enter mobile number"
+                pattern="[0-9]{10}" required>
+            </div>
+
+            <div class="form-row">
+
+                <div class="input-group">
+                    <label>Date Of Birth</label>
+                    <input type="date" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Country</label>
+                    <select required>
+                        <option value="">Select</option>
+                        <option>India</option>
+                        <option>USA</option>
+                        <option>UK</option>
+                        <option>Canada</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Select Gender</label>
+
+                <div class="gender-options">
+
+                    <label>
+                        <input type="radio"
+                        name="gender" value="Male" required>
+                        Male
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                        name="gender" value="Female">
+                        Female
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                        name="gender" value="Other">
+                        Other
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password"
+                placeholder="Create password"
+                minlength="8" required>
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password"
+                placeholder="Confirm password" required>
+            </div>
+
+            <div class="terms">
+                <input type="checkbox" required>
+                <span>I agree to the Terms & Conditions</span>
+            </div>
+
+            <button type="submit">
+                CREATE ACCOUNT →
+            </button>
+
+            <div class="login">
+                Already have an account?
+                <a href="#">Login Now</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
